@@ -2,11 +2,19 @@
 
 DEVICE_PATH := device/motorola/fogos
 
+KERNEL_PREBUILT_PATH := device/motorola/fogos-kernel/7.3
 include device/motorola/sm6375-common/BoardConfigCommon.mk
+TARGET_KERNEL_VERSION := 7.3
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := fogos
-BOARD_KERNEL_CMDLINE += androidboot.hab.product=fogos androidboot.hab.cid=50 androidboot.hab.csv=8
+BOARD_KERNEL_CMDLINE += \
+    androidboot.hab.product=fogos \
+    androidboot.hab.cid=50 \
+    androidboot.hab.csv=8 \
+    android_arch_task_struct_size=1280 \
+    sched_proxy_exec=0
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
 
 # Display
 TARGET_SCREEN_DENSITY := 280
