@@ -13,12 +13,12 @@ namespace_imports = [
     'device/motorola/fogos',
     'device/motorola/sm6375-common',
     'hardware/motorola',
-    'hardware/qcom-caf/sm6375-6.1',
+    'hardware/qcom-caf/sm6375-7.3',
     'vendor/motorola/sm6375-common',
 ]
 
 def thermal_engine_fixup(cpu_rules=None):
-    # The 6.1 base DT registers the charger ADC channel as chg-skin-therm,
+    # The vendor base DT registers the charger ADC channel as chg-skin-therm,
     # so Moto's chg_therm zone never appears. thermal-engine-v2 also reads
     # one offset per input sensor without bounds checks, so give the
     # three-sensor FRONT_TEMP and BACK_TEMP an offset for each sensor.
