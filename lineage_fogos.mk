@@ -12,3 +12,6 @@ PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g34 5G
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
 TARGET_BOOT_ANIMATION_RES := 720
+
+# Kernel 7.3 (android18) exceeds Android 17's compatibility matrix (max 6.18 / FCM 202604)
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
